@@ -1,0 +1,109 @@
+Gmail-to-Sheets Project Structure
+==================================
+
+gmail-to-sheets/
+│
+├── src/                          # Source code modules
+│   ├── __init__.py              # Package initialization
+│   ├── gmail_service.py         # Gmail API + OAuth 2.0 (250 lines)
+│   ├── sheets_service.py        # Google Sheets API (150 lines)
+│   ├── email_parser.py          # Email parsing + HTML conversion (200 lines)
+│   └── main.py                  # Main orchestration + state management (300 lines)
+│
+├── tests/                        # Test suite
+│   ├── __init__.py              # Test package initialization
+│   ├── test_email_parser.py    # Unit tests for email parser (150 lines)
+│   └── test_integration.py     # Integration tests (250 lines)
+│
+├── credentials/                  # OAuth credentials (excluded from VCS)
+│   ├── README.md                # Credentials setup instructions
+│   └── credentials.json         # OAuth client secret (YOU MUST CREATE)
+│
+├── proof/                        # Proof artifacts for submission
+│   ├── README.md                # Proof artifacts overview
+│   ├── INSTRUCTIONS.md          # Detailed instructions for creating proof
+│   ├── gmail_inbox_screenshot.png          # (YOU MUST CREATE)
+│   ├── google_sheet_screenshot.png         # (YOU MUST CREATE)
+│   ├── oauth_consent_screenshot.png        # (YOU MUST CREATE)
+│   ├── duplicate_prevention_screenshot.png # (YOU MUST CREATE)
+│   └── demo_video.mp4                      # (YOU MUST CREATE)
+│
+├── config.py                     # Configuration + environment variables
+├── requirements.txt              # Python dependencies
+├── .gitignore                    # Excludes credentials and tokens
+├── .env.example                  # Environment variable template
+│
+├── README.md                     # Comprehensive documentation (500+ lines)
+├── QUICKSTART.md                 # 10-minute setup guide
+├── PROJECT_SUMMARY.md            # Project overview for evaluators
+├── LICENSE                       # MIT License
+│
+├── Dockerfile                    # Docker image definition
+├── docker-compose.yml            # Docker deployment configuration
+│
+├── verify_setup.py               # Setup verification script
+│
+└── (Generated at runtime - excluded from VCS)
+    ├── token.json                # OAuth access + refresh tokens
+    ├── state.json                # State persistence (message IDs, timestamps)
+    └── __pycache__/              # Python bytecode cache
+
+File Count Summary:
+-------------------
+Source files:       5 (src/)
+Test files:         3 (tests/)
+Documentation:      8 (README, QUICKSTART, etc.)
+Configuration:      4 (config.py, .env.example, Docker files)
+Total committed:    20 files
+
+Lines of Code:
+--------------
+Source code:        ~900 lines
+Tests:              ~400 lines
+Documentation:      ~1,500 lines
+Total:              ~2,800 lines
+
+Key Features:
+-------------
+✓ OAuth 2.0 Authorization Code Flow
+✓ Incremental email processing
+✓ Duplicate prevention (message ID tracking)
+✓ State persistence (atomic writes)
+✓ HTML-to-plain-text conversion
+✓ Exponential backoff retry logic
+✓ Comprehensive logging
+✓ Type hints + docstrings
+✓ Unit + integration tests
+✓ Docker support
+✓ Security best practices
+
+Security Notes:
+---------------
+⚠️  NEVER commit these files:
+    - credentials/credentials.json
+    - token.json
+    - state.json
+    - .env
+
+✓  All excluded in .gitignore
+
+Setup Time:
+-----------
+- Google Cloud setup:     5 minutes
+- Python environment:     3 minutes
+- First run (OAuth):      2 minutes
+- Total:                  10 minutes
+
+Submission Checklist:
+---------------------
+[ ] All source files present
+[ ] Tests pass
+[ ] README.md complete
+[ ] Proof artifacts created (5 files in proof/)
+[ ] No credentials committed
+[ ] Repository is public
+[ ] Deadline: January 15, 2026, 09:00 AM
+
+For detailed setup instructions, see README.md
+For quick start, see QUICKSTART.md
+For project overview, see PROJECT_SUMMARY.md

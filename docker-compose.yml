@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  gmail-to-sheets:
+    build: .
+    container_name: gmail-to-sheets
+    volumes:
+      # Mount credentials directory (must contain credentials.json)
+      - ./credentials:/app/credentials:ro
+      # Mount data directory for state and token persistence
+      - ./data:/app/data
+    environment:
+      # Configure via environment variables
+      - GOOGLE_SHEET_ID=${GOOGLE_SHEET_ID}
+      - SHEET_NAME=${SHEET_NAME:-EmailData}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - SUBJECT_FILTER=${SUBJECT_FILTER:-}
+      - HOURS_LOOKBACK=${HOURS_LOOKBACK:-0}
+    # Run once and exit (use cron or scheduler for periodic runs)
+    restart: "no"
+
+# Usage:
+# 1. Create .env file with GOOGLE_SHEET_ID=your_sheet_id
+# 2. Place credentials.json in ./credentials/
+# 3. Run: docker-compose up
+# 4. For periodic runs, use cron or Kubernetes CronJob
